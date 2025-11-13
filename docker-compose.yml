@@ -1,0 +1,63 @@
+#******************************************************************************************
+# @file        docker-compose.yml
+# @description Defines and orchestrates all microservices (User, Project, and Inventory 
+#              Management) along with the unified frontend for the SheCodes-Hub system.
+#              Each backend microservice uses its own .env file for configuration, 
+#              ensuring separation of concerns and modular deployment.
+# @team        SheCodes-Hub (MSITM'26 @ McCombs School of Business, UT Austin)
+# @created     2025-11-11
+# @version     v1.0.0
+#*****************************************************************************************
+
+version: '3.8'
+
+services:
+  shecode_user_management_service:
+    image: sanadockeracc/shecode_user_management:final
+    container_name: shecode_user_management_service
+    ports:
+      - "5001:5000"
+    env_file:
+      - ./services/user-management/.env
+    networks:
+      - shecodes_microservice_hub
+
+  shecode_project_management_service:
+    image: sanadockeracc/shecode_project_management:final
+    container_name: shecode_project_management_service
+    ports:
+      - "5002:5000"
+    env_file:
+      - ./services/project-management/.env
+    networks:
+      - shecodes_microservice_hub
+
+  shecode_inventory_management_service:
+    image: sanadockeracc/shecode_inventory_management:final
+    container_name: shecode_inventory_management_service
+    ports:
+      - "5003:5000"
+    env_file:
+      - ./services/hardware-management/.env
+    networks:
+      - shecodes_microservice_hub
+
+  shecode_unified_frontend:
+    image: sanadockeracc/shecode_unified_frontend:final
+    container_name: shecode_unified_frontend
+    ports:
+      - "3001:3000"
+    environment:
+      - REACT_APP_USER_API=http://localhost:5001
+      - REACT_APP_PROJECT_API=http://localhost:5002
+      - REACT_APP_INVENTORY_API=http://localhost:5003
+    depends_on:
+      - shecode_user_management_service
+      - shecode_project_management_service
+      - shecode_inventory_management_service
+    networks:
+      - shecodes_microservice_hub
+
+networks:
+  shecodes_microservice_hub:
+    driver: bridge
