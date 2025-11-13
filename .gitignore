@@ -5,9 +5,6 @@ __pycache__/
 *.pyd
 *.sqlite3
 
-# Environment
-.env
-
 # VS Code
 .vscode/
 
