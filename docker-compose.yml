@@ -13,34 +13,34 @@ version: '3.8'
 
 services:
   shecode_user_management_service:
-    image: sanadockeracc/shecode_user_management:final
+    image: sanadockeracc/shecode_user_management_service:final
     container_name: shecode_user_management_service
     ports:
       - "5001:5000"
     env_file:
       - ./services/user-management/.env
     networks:
-      - shecodes_microservice_hub
+      - shecodes_microservice_system
 
   shecode_project_management_service:
-    image: sanadockeracc/shecode_project_management:final
+    image: sanadockeracc/shecode_project_management_service:final
     container_name: shecode_project_management_service
     ports:
       - "5002:5000"
     env_file:
       - ./services/project-management/.env
     networks:
-      - shecodes_microservice_hub
+      - shecodes_microservice_system
 
   shecode_inventory_management_service:
-    image: sanadockeracc/shecode_inventory_management:final
+    image: sanadockeracc/shecode_inventory_management_service:final
     container_name: shecode_inventory_management_service
     ports:
       - "5003:5000"
     env_file:
       - ./services/hardware-management/.env
     networks:
-      - shecodes_microservice_hub
+      - shecodes_microservice_system
 
   shecode_unified_frontend:
     image: sanadockeracc/shecode_unified_frontend:final
@@ -56,8 +56,8 @@ services:
       - shecode_project_management_service
       - shecode_inventory_management_service
     networks:
-      - shecodes_microservice_hub
+      - shecodes_microservice_system
 
 networks:
-  shecodes_microservice_hub:
+  shecodes_microservice_system:
     driver: bridge
